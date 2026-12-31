@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мемный экзамен 2026</title>
+<meta name="claude:search" content="Новогодний квиз по мемам 2026 года на русском языке. Двадцать три задания в четырёх раундах: угадать мем по эмодзи, вспомнить происхождение, отличить настоящее видео от нейросети и показать мем без слов в «Крокодиле». В финале голосование за лучший мем года: одиннадцать карточек, счётчик голосов и итоговый рейтинг. Можно играть одному на время или вести игру для компании со счётом команд, которым можно дать свои названия. Тёмно-зелёная праздничная страница с гирляндой, снегом и конфетти; викторина, тест, игра для вечеринки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: one narrow column on a spruce-green night; the garland of 15 bulbs is the progress bar. Single theme by choice. */
+:root{color-scheme:dark;--pine:#0e2a26;--pine-2:#16393a;--line:#2c5552;--snow:#f4efe4;--mute:#a9c0b8;--mandarin:#ff8a1f;--tinsel:#f2c94c;--berry:#ef5a5f;--fir:#4cc38a;
+--display:"Unbounded","Arial Black",system-ui,sans-serif;--body:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--pine);color:var(--snow);font:400 17px/1.5 var(--body);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tinsel);outline-offset:3px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<style>
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:20px}
+.top{display:flex;flex-direction:column;gap:12px}
+.brand{font:600 13px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.garland{display:grid;grid-template-columns:repeat(23,1fr);gap:3px;padding-top:10px;border-top:2px solid var(--line)}
+.bulb{height:16px;border-radius:3px 3px 9px 9px;background:var(--pine-2);border:1px solid var(--line);transition:background .3s,box-shadow .3s}
+.bulb.now{background:var(--tinsel);box-shadow:0 0 14px var(--tinsel);border-color:var(--tinsel)}
+.bulb.ok{background:var(--fir);border-color:var(--fir);box-shadow:0 0 10px rgba(76,195,138,.6)}
+.bulb.no{background:var(--berry);border-color:var(--berry)}
+</style>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Итоги года · 31 декабря 2026</div>
+    <div class="garland" id="garland" role="img" aria-label="Прогресс: 23 задания"></div>
+  </header>
+
+  <style>
+  .screen{display:flex;flex-direction:column;gap:20px}
+  h1{font-size:clamp(34px,9vw,58px);line-height:1.02;font-weight:800}
+  h1 em{font-style:normal;color:var(--mandarin)}
+  .lede{color:var(--mute);max-width:56ch;margin:0}
+  .rounds{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .rounds li{display:flex;gap:12px;align-items:baseline;padding:12px 14px;background:var(--pine-2);border-radius:10px}
+  .rounds b{font:600 12px/1 var(--display);color:var(--tinsel);white-space:nowrap}
+  .modes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:480px){.modes{grid-template-columns:1fr}}
+  .mode{text-align:left;padding:16px;border-radius:12px;border:2px solid var(--line);background:transparent;display:flex;flex-direction:column;gap:4px;transition:transform .15s,border-color .15s}
+  .mode:hover{transform:translateY(-2px);border-color:var(--mandarin)}
+  .mode strong{font:600 16px/1.2 var(--display)}
+  .mode span{color:var(--mute);font-size:15px}
+  .mode.main{background:var(--mandarin);border-color:var(--mandarin);color:#2a1300}
+  .mode.main span{color:#5a2c00}
+  </style>
+  <main id="app">
+    <section class="screen" id="start">
+      <h1>Мемный <em>экзамен</em> 2026</h1>
+      <p class="lede">Год прошёл под «сикс-севен», Черемшу и пухососов. Проверьте, что из этого осело в голове, пока оливье настаивается.</p>
+      <ul class="rounds">
+        <li><b>Раунд 1</b><span>Угадайте мем по трём эмодзи</span></li>
+        <li><b>Раунд 2</b><span>Вспомните, откуда это взялось</span></li>
+        <li><b>Раунд 3</b><span>Настоящее или нейросеть?</span></li>
+        <li><b>Раунд 4</b><span>Крокодил: покажите мем без слов</span></li>
+        <li><b>Финал</b><span>Голосование за лучший мем года</span></li>
+      </ul>
+      <div class="modes">
+        <button class="mode main" id="go-solo" type="button"><strong>Играю сам</strong><span>20 секунд на вопрос, очки за скорость</span></button>
+        <button class="mode" id="go-host" type="button"><strong>Веду для компании</strong><span>20 секунд на вопрос, счёт команд</span></button>
+      </div>
+    </section>
+  </main>
+
+  <style>
+  .meta{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font:600 12px/1.3 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--tinsel)}
+  .meta .pts{color:var(--snow);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .timer{height:6px;border-radius:3px;background:var(--pine-2);overflow:hidden}
+  .timer i{display:block;height:100%;width:100%;background:var(--mandarin);transform-origin:left}
+  .emoji{font-size:clamp(52px,16vw,88px);line-height:1.1;letter-spacing:.08em;text-align:center;padding:8px 0}
+  h2{font-size:clamp(20px,5.2vw,28px);line-height:1.2;font-weight:600}
+  .opts{display:grid;gap:10px}
+  .opts.two{grid-template-columns:1fr 1fr}
+  .opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:12px;border:2px solid var(--line);background:var(--pine-2);font-weight:500;transition:transform .12s,border-color .12s,background .2s}
+  .opt:not(:disabled):hover{transform:translateX(4px);border-color:var(--mandarin)}
+  .opt kbd{font:600 12px/1 var(--display);color:var(--mute);min-width:1.2em}
+  .opts.two .opt{justify-content:center;text-align:center;padding:22px 12px;font:600 16px/1.2 var(--display)}
+  .opt:disabled{cursor:default;opacity:.55}
+  .opt.right{opacity:1;border-color:var(--fir);background:rgba(76,195,138,.18)}
+  .opt.wrong{opacity:1;border-color:var(--berry);background:rgba(239,90,95,.16)}
+  .why{padding:14px 16px;border-left:4px solid var(--tinsel);background:var(--pine-2);border-radius:0 10px 10px 0;animation:rise .3s ease-out}
+  .why b{display:block;font:600 14px/1.3 var(--display);margin-bottom:4px}
+  .why b.ok{color:var(--fir)}.why b.no{color:var(--berry)}
+  @keyframes rise{from{transform:translateY(8px);opacity:.4}}
+  .next{align-self:flex-end;padding:14px 22px;border:0;border-radius:12px;background:var(--mandarin);color:#2a1300;font:600 15px/1 var(--display)}
+  .ghost{padding:14px 22px;border:2px solid var(--line);border-radius:12px;background:transparent;font:600 15px/1 var(--display)}
+  .teams{display:grid;gap:8px;padding-top:16px;border-top:2px solid var(--line)}
+  .teams-h{display:flex;justify-content:space-between;align-items:center;font:600 12px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+  .teams-h button{border:0;background:none;color:var(--tinsel);font:inherit;text-transform:inherit;padding:6px 0}
+  .team{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;background:var(--pine-2);border-radius:10px}
+  .team span{flex:1;min-width:0;overflow-wrap:anywhere}
+  .team input{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px dashed var(--mute);border-radius:0;color:inherit;font:inherit;padding:6px 0}
+  .team input:focus{border-bottom-color:var(--tinsel)}
+  .team output{font:800 20px/1 var(--display);font-variant-numeric:tabular-nums;min-width:2ch;text-align:right}
+  .team button{width:40px;height:40px;border-radius:8px;border:2px solid var(--line);background:transparent;font:600 18px/1 var(--display)}
+  .team button.plus{background:var(--fir);border-color:var(--fir);color:#06281a}
+  .big{font:800 clamp(64px,20vw,120px)/1 var(--display);color:var(--mandarin);font-variant-numeric:tabular-nums}
+  .big small{font-size:.3em;color:var(--mute);font-weight:600}
+  .word{font:800 clamp(30px,9vw,52px)/1.1 var(--display);color:var(--mandarin);text-align:center;text-wrap:balance;padding:8px 0}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+  .vcard{display:flex;flex-direction:column;background:var(--pine-2);border:2px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}
+  .vcard.has{border-color:var(--tinsel)}
+  .vbtn{display:flex;flex-direction:column;gap:8px;padding:0 0 4px;border:0;background:none;text-align:left}
+  .vbtn:focus-visible{outline-offset:-3px}
+  .art{display:grid;place-items:center;aspect-ratio:4/3;font-size:44px;background:linear-gradient(160deg,hsl(var(--hue) 45% 30%),hsl(var(--hue) 55% 16%));transition:transform .15s}
+  .vbtn:hover .art{transform:scale(1.04)}
+  .vname{padding:0 12px;font-weight:500;line-height:1.25}
+  .vcount{display:flex;justify-content:space-between;align-items:center;padding:6px 8px 8px 12px;margin-top:auto}
+  .vcount output,.vrow output{font:800 20px/1 var(--display);font-variant-numeric:tabular-nums}
+  .vcount button{width:36px;height:36px;border-radius:8px;border:2px solid var(--line);background:transparent;font:600 18px/1 var(--display)}
+  .vcount button:disabled{opacity:.35;cursor:default}
+  .vrow{display:grid;grid-template-columns:minmax(0,1fr) 30% 2ch;gap:10px;align-items:center}
+  .vrow i{height:10px;border-radius:5px;background:var(--mandarin);justify-self:start}
+  .vrow output{text-align:right}
+  .rank{font:600 clamp(22px,6vw,32px)/1.15 var(--display)}
+  .row{display:flex;flex-wrap:wrap;gap:12px}
+  .note{color:var(--mute);font-size:14px;margin:0}
+  .src{color:var(--mute);font-size:13px;margin:0;padding-top:16px;border-top:1px solid var(--line)}
+  </style>
+</div>
+
+<script>
+const Q = [
+  // Раунд 1 — эмодзи
+  {r:0, emoji:"🐯🏊🐕", q:"Какой это мем?", o:["«Вот такие дела, собачка»","«Муся, это ты?»","«Очень необычно, зайка»","Мэй-Мэй трогает лапкой"], a:0,
+   why:"Тигр в бассейне жалуется овчарке на жизнь. Картинка бродит по сети с конца 2010-х, а осенью 2026-го этой фразой стали закрывать любой рассказ о неудаче."},
+  {r:0, emoji:"🦁🐇📺", q:"Кто скрывается за эмодзи?", o:["Бурмалда","Черемша","Котость","Пухосос"], a:1,
+   why:"Черемша — существо с головой льва и телом зайца из нейросетевых роликов «про СССР». Второе место года по упоминаниям: 1,1 млн."},
+  {r:0, emoji:"🗣️💨🌀", q:"Про кого это?", o:["Нишевый человек","Аэрогрильный нормис","Воздухан","Самонадутие"], a:2,
+   why:"Воздухан много обещает и ничего не делает. Слово пришло из дагестанского сленга, героя рисуют с вентилятором вместо головы."},
+  {r:0, emoji:"🐶🏄🐬", q:"Как зовут героя?", o:["Панч","Джимоти","Мэй-Мэй","Пиббл"], a:3,
+   why:"Белый бульдог Пиббл катается на сёрфе с дельфинами. Ролик сгенерирован, зато безмятежность настоящая: псу подражают, когда вокруг всё горит."},
+  {r:0, emoji:"🟡🍞🎬", q:"Какой это мем?", o:["Колобок из «Последнего богатыря»","Котёнок-рыцарь","Танцующий Румпельштильцхен","Сова на скакалке"], a:0,
+   why:"Колобок из киносказки «Последний богатырь» стал одним из самых узнаваемых мемов года."},
+  // Раунд 2 — происхождение
+  {r:1, q:"Что означает слово «бурмалда»?", o:["Робот, который собирает тополиный пух","Ничего: это абсурдная заглушка на все случаи","Человек с очень редким музыкальным вкусом","Танец с аэрогрилем"], a:1,
+   why:"У бурмалды нет значения, и в этом её сила. Слово подставляют куда угодно. Третье место года по упоминаниям, около миллиона."},
+  {r:1, q:"Какой мем стал самым упоминаемым в соцсетях за год: 2,1 млн сообщений?", o:["Черемша","Бэкрумс","Котость","Сикс-севен"], a:3,
+   why:"«Сикс-севен» — выкрик из трека Skrilla с жестом «взвешивания» руками. Смысла в нём нет, объяснять бесполезно, школьники счастливы."},
+  {r:1, q:"«Я тебя могну» — это обещание чего?", o:["Обнять покрепче","Превзойти: внешностью, ростом или харизмой","Перезвонить попозже","Занять денег до зарплаты"], a:1,
+   why:"Слово пришло из жаргона луксмаксеров. Мемом его сделал трек блогерского объединения ЦУЕФА и танец под него."},
+  {r:1, q:"Почему в декабре шутили, что работу у всех отнимет не ИИ, а Роберт Паттинсон?", o:["Он вышел в шести фильмах за год","Он запустил собственную нейросеть","Появилась новость, что он сыграет Джеймса Бонда","Он озвучил Колобка"], a:2,
+   why:"После новости о Бонде интернет решил, что Паттинсон теперь везде. Его фотошопят в любую профессию, от курьера до бухгалтера."},
+  {r:1, q:"«Возьми телефон, детка» — строчка из трека какого рэпера?", o:["Токсис","Ганвест","Skrilla","VILLIAN и madk1d"], a:0,
+   why:"Это трек Nobody рэпера Токсиса. Мемом фраза стала в конце февраля после фрагмента концерта-стрима, теперь ей подписывают любой недозвон."},
+  // Раунд 3 — правда или нейросеть
+  {r:2, q:"Пингвин бросает стаю и уходит один к далёким горам.", o:["Настоящее","Нейросеть"], a:0,
+   why:"Кадры настоящие: это документальный фильм Вернера Херцога «Встречи на краю света». В январе пингвина прозвали нигилистом."},
+  {r:2, q:"Роботы-«пухососы» ездят по Москве и собирают тополиный пух.", o:["Настоящее","Нейросеть"], a:1,
+   why:"Ролик сгенерирован. Тренд прожил месяц и породил травокосов, шашлындосов и комарососов."},
+  {r:2, q:"Обезьянка Панч не расстаётся с плюшевым орангутаном.", o:["Настоящее","Нейросеть"], a:0,
+   why:"Панч — настоящий детёныш макаки из японского зоопарка Итикава. Мать от него отказалась, и сотрудники дали ему игрушку из IKEA."},
+  {r:2, q:"Человечек в бархатном фраке танцует в фэнтези-фильме 1980-х про Румпельштильцхена.", o:["Настоящее","Нейросеть"], a:1,
+   why:"Такого фильма нет. Видео сгенерировано в эстетике старого фэнтези, и многие поверили, что видели его в детстве."},
+  {r:2, q:"Котёнок-рыцарь стоит с мечом под проливным дождём.", o:["Настоящее","Нейросеть"], a:1,
+   why:"Нейросеть, конечно. Но как символ стойкости в тяжёлую неделю перед выходными котёнок работает честно."},
+  // Раунд 4 — крокодил
+  {r:3, croc:true, word:"Пингвин-нигилист", q:"Вы бросаете стаю и медленно уходите к далёким горам.", o:["Угадали","Не угадали"], a:0,
+   why:"Январский герой года. Одни видят в нём выгорание, другие мотивацию."},
+  {r:3, croc:true, word:"Сикс-севен", q:"Главный жест года: руки «взвешивают» воздух. Цифры на пальцах показывать можно.", o:["Угадали","Не угадали"], a:0,
+   why:"Если показывающий просто стоял и качал руками, он всё сделал правильно."},
+  {r:3, croc:true, word:"Пиббл на сёрфе", q:"Вы абсолютно спокойный бульдог на доске, вокруг дельфины.", o:["Угадали","Не угадали"], a:0,
+   why:"Главное в образе Пиббла — невозмутимое лицо."},
+  {r:3, croc:true, word:"Обезьянка Панч", q:"Вы маленькая макака и ни на секунду не отпускаете плюшевую игрушку.", o:["Угадали","Не угадали"], a:0,
+   why:"Сайт meme.com назвал Панча мемом года."},
+  {r:3, croc:true, word:"Котёнок-рыцарь", q:"Вы крошечный, но стойкий. В лапах меч, сверху льёт дождь.", o:["Угадали","Не угадали"], a:0,
+   why:"Символ тех, кто держится до выходных. Сегодня — до курантов."},
+  {r:3, croc:true, word:"Воздухан", q:"Вы много обещаете и ничего не делаете. Вместо головы у вас вентилятор.", o:["Угадали","Не угадали"], a:0,
+   why:"Показать человека, который ничего не делает, сложнее, чем кажется."},
+  {r:3, croc:true, word:"«Возьми телефон, детка»", q:"Вы звоните снова и снова, а трубку никто не берёт. Петь нельзя.", o:["Угадали","Не угадали"], a:0,
+   why:"Строчка из трека Nobody рэпера Токсиса, главный мем года про недозвон."},
+  {r:3, croc:true, word:"Танцующий Румпельштильцхен", q:"Вы человечек в бархатном фраке и самозабвенно танцуете перед девушкой.", o:["Угадали","Не угадали"], a:0,
+   why:"Танец из фильма, которого не существует: ролик целиком сгенерирован."}
+];
+const ROUNDS = ["Мем по эмодзи","Откуда это взялось","Настоящее или нейросеть","Крокодил"];
+const TEAM_NAMES = ["Мандарины","Оливье","Бенгальские огни","Холодец"];
+const VOTE = [["Сикс-севен","6️⃣🤲7️⃣",28],["Черемша","🦁🐇",48],["Воздухан","🗣️🌀",200],["Пингвин-нигилист","🐧🏔️",215],["«Вот такие дела, собачка»","🐯🐕",18],["Пиббл на сёрфе","🐶🏄",190],["Обезьянка Панч","🐒🧸",330],["Пухососы","🤖☁️",265],["Котёнок-рыцарь","🐱⚔️",235],["«Я тебя могну»","😎💪",350],["«Очень необычно, зайка»","🤔🐰",300]];
+const LIMIT = 20, CROC_LIMIT = 60;
+const RANKS = [
+  [21,"Вы всех могнули","Почти без ошибок. Либо вы работаете с контентом, либо у вас дома подросток."],
+  [15,"Нишевый знаток","Знаете главное и ещё немного сверху. Нишевость уже высмеивают, но вам идёт."],
+  [9,"Твёрдые сикс-севен","Ни туда ни сюда, зато честно. В январе всё равно завезут новые мемы."],
+  [0,"Воздухан","Обещали знать мемы, а на деле бурмалда. Зато год прожит в реальном мире."]
+];
+
+let S = fresh();
+function fresh(){return {phase:"start",mode:"solo",i:0,score:0,results:[],picked:null,gain:0,shown:false,timeup:false,teams:[0,0],names:TEAM_NAMES.slice(0,2),votes:VOTE.map(()=>0)}}
+function tname(t){return (S.names && S.names[t] && S.names[t].trim()) || TEAM_NAMES[t]}
+
+const app = document.getElementById("app");
+const garland = document.getElementById("garland");
+const startHTML = document.getElementById("start");
+
+function h(tag, props, ...kids){
+  const e = document.createElement(tag);
+  for (const k in props||{}) {
+    if (k === "on") for (const ev in props.on) e.addEventListener(ev, props.on[ev]);
+    else if (k === "class") e.className = props[k];
+    else if (props[k] !== false && props[k] != null) e.setAttribute(k, props[k]);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) e.append(c);
+  return e;
+}
+
+function drawGarland(){
+  garland.replaceChildren(...Q.map((_, n) => {
+    const res = S.results[n];
+    const cls = res === true ? "ok" : res === false ? "no" : ((S.phase === "q" || S.phase === "a") && n === S.i ? "now" : "");
+    return h("i", {class:"bulb " + cls});
+  }));
+}
+
+let raf = 0, deadline = 0, curLimit = LIMIT, barEl = null;
+function stopTimer(){cancelAnimationFrame(raf); raf = 0}
+function runTimer(limit){
+  curLimit = limit;
+  deadline = performance.now() + limit*1000;
+  const tick = () => {
+    const left = Math.max(0, deadline - performance.now());
+    if (barEl) barEl.style.transform = "scaleX(" + (left/(curLimit*1000)) + ")";
+    if (left <= 0) return timeUp();
+    raf = requestAnimationFrame(tick);
+  };
+  raf = requestAnimationFrame(tick);
+}
+
+function timeUp(){
+  const q = Q[S.i];
+  if (S.mode === "host" && !q.croc) { stopTimer(); S.timeup = true; render(true); }
+  else pick(-1);
+}
+
+function start(mode){
+  const names = S.names;
+  S = fresh(); S.mode = mode; S.phase = "q";
+  if (mode === "host" && Array.isArray(names) && names.length >= 2) { S.names = names.slice(0,4); S.teams = S.names.map(() => 0); }
+  render();
+}
+
+function pick(n){
+  if (S.phase !== "q") return;
+  const q = Q[S.i], ok = n === q.a;
+  S.gain = 0;
+  if (S.mode === "solo") {
+    const left = Math.max(0, deadline - performance.now())/1000;
+    if (ok) { S.gain = 100 + Math.round(50*left/curLimit); S.score += S.gain; }
+  }
+  stopTimer();
+  S.picked = n; S.results[S.i] = ok; S.phase = "a";
+  render();
+}
+
+function next(){
+  if (S.phase !== "a") return;
+  S.picked = null; S.shown = false; S.timeup = false;
+  if (S.i + 1 >= Q.length) { S.phase = "end"; render(); celebrate(); scrollTo(0,0); return; }
+  S.i++; S.phase = "q";
+  render();
+}
+
+function teamsPanel(final){
+  return h("section", {class:"teams", "aria-label":"Счёт команд"},
+    h("div", {class:"teams-h"}, h("span", {}, final ? "Итоговый счёт" : "Команды: название можно изменить"),
+      !final && S.teams.length < 4 && h("button", {type:"button", on:{click:()=>{S.names[S.teams.length] = TEAM_NAMES[S.teams.length]; S.teams.push(0); render(true)}}}, "+ команда")),
+    S.teams.map((pts, t) => h("div", {class:"team"},
+      final ? h("span", {}, tname(t)) : h("input", {id:"team-" + t, type:"text", maxlength:"24", value:(S.names[t] != null ? S.names[t] : TEAM_NAMES[t]), placeholder:TEAM_NAMES[t], "aria-label":"Название команды " + (t+1), autocomplete:"off", on:{input:e=>{S.names[t] = e.target.value}}}),
+      h("output", {}, String(pts)),
+      !final && h("button", {type:"button", "aria-label":"Минус балл: " + tname(t), on:{click:()=>{S.teams[t] = Math.max(0, pts-1); render(true)}}}, "−"),
+      !final && h("button", {type:"button", class:"plus", "aria-label":"Плюс балл: " + tname(t), on:{click:()=>{S.teams[t] = pts+1; render(true)}}}, "+")
+    )));
+}
+
+function render(keepTimer){
+  drawGarland();
+  if (S.phase === "start") { stopTimer(); app.replaceChildren(startHTML); return; }
+  if (S.phase === "vote") { stopTimer(); app.replaceChildren(voteScreen()); return; }
+  if (S.phase === "end") { stopTimer(); app.replaceChildren(endScreen()); return; }
+  if (S.phase === "voted") { stopTimer(); app.replaceChildren(votedScreen()); return; }
+
+  const q = Q[S.i], answered = S.phase === "a", two = q.o.length === 2;
+  const hidden = q.croc && !S.shown && !answered;
+  const timed = q.croc ? S.shown : true;
+  const bar = h("i", {}); barEl = bar;
+  const screen = h("section", {class:"screen"},
+    h("div", {class:"meta"},
+      h("span", {}, "Раунд " + (q.r+1) + " · " + ROUNDS[q.r]),
+      h("span", {class:"pts"}, S.mode === "solo" ? S.score + " очк." : (S.i+1) + " / " + Q.length)),
+    timed && h("div", {class:"timer", "aria-hidden":"true"}, bar),
+    q.emoji && h("div", {class:"emoji", role:"img", "aria-label":"Три эмодзи-подсказки"}, q.emoji),
+    q.croc && !hidden && h("div", {class:"word"}, q.word),
+    q.croc ? h("h2", {}, hidden ? "Покажите мем без слов и звуков" : "Показывайте!") : h("h2", {}, q.q),
+    q.croc && h("p", {class:"lede"}, hidden ? "Передайте устройство тому, кто показывает. Остальные отворачиваются. На показ даётся минута." : "Подсказка: " + q.q),
+    hidden && h("button", {type:"button", class:"next", on:{click:()=>{S.shown = true; render()}}}, "Показать мем"),
+    !hidden && h("div", {class:"opts" + (two ? " two" : "")}, q.o.map((text, n) => {
+      const cls = answered ? (n === q.a ? " right" : n === S.picked ? " wrong" : "") : "";
+      return h("button", {type:"button", class:"opt" + cls, disabled: answered ? "" : false, on:{click:()=>pick(n)}},
+        !two && h("kbd", {}, String(n+1)), h("span", {}, text));
+    })),
+    !answered && S.timeup && h("div", {class:"why"}, h("b", {class:"no"}, "Время вышло"), "Соберите ответы команд и нажмите на вариант, чтобы открыть правильный."),
+    answered && h("div", {class:"why"},
+      h("b", {class: S.results[S.i] ? "ok" : "no"},
+        S.results[S.i] ? ((q.croc ? "Угадали" : "Верно") + (S.mode === "solo" ? ", +" + S.gain : "")) : (S.picked === -1 ? "Время вышло" : q.croc ? "Не угадали" : "Мимо")),
+      q.why),
+    answered && h("button", {type:"button", class:"next", id:"next", on:{click:next}}, S.i + 1 >= Q.length ? "Кто победил?" : "Дальше"),
+    S.mode === "host" && teamsPanel(false)
+  );
+  app.replaceChildren(screen);
+  if (answered) { if (!keepTimer) document.getElementById("next").focus({preventScroll:true}); bar.style.transform = "scaleX(0)"; }
+  else if (S.timeup) bar.style.transform = "scaleX(0)";
+  else if (timed && !(keepTimer && raf)) { stopTimer(); runTimer(q.croc ? CROC_LIMIT : LIMIT); }
+}
+
+function voteScreen(){
+  const total = S.votes.reduce((a,b) => a+b, 0);
+  const vote = (n, d) => { S.votes[n] = Math.max(0, S.votes[n] + d); render(true); const el = document.getElementById("vote-" + n); if (el) el.focus({preventScroll:true}); };
+  return h("section", {class:"screen"},
+    h("div", {class:"meta"}, h("span", {}, "Финал · Голосование"), h("span", {class:"pts"}, "Голосов: " + total)),
+    h("h2", {}, "Какой мем был лучшим в 2026 году?"),
+    h("p", {class:"lede"}, "Передавайте устройство по кругу: каждый нажимает на свой мем. Ошиблись — уберите голос минусом."),
+    h("div", {class:"vgrid"}, VOTE.map((m, n) => h("div", {class:"vcard" + (S.votes[n] ? " has" : "")},
+      h("button", {type:"button", class:"vbtn", id:"vote-" + n, "aria-label":"Голос за: " + m[0], on:{click:() => vote(n, 1)}},
+        h("span", {class:"art", style:"--hue:" + m[2], "aria-hidden":"true"}, m[1]), h("span", {class:"vname"}, m[0])),
+      h("div", {class:"vcount"}, h("output", {}, String(S.votes[n])),
+        h("button", {type:"button", "aria-label":"Убрать голос: " + m[0], disabled: S.votes[n] ? false : "", on:{click:() => vote(n, -1)}}, "−"))))),
+    h("button", {type:"button", class:"next", on:{click:() => { S.phase = "voted"; render(); if (total) celebrate(); scrollTo(0,0); }}}, total ? "Подвести итоги" : "Пропустить голосование"));
+}
+
+function voteResult(){
+  const top = Math.max(...S.votes);
+  if (!top) return null;
+  const rows = VOTE.map((m, n) => [m[0], S.votes[n], m[1]]).filter(r => r[1] > 0).sort((a, b) => b[1] - a[1]);
+  const win = rows.filter(r => r[1] === top).map(r => r[0]);
+  return h("section", {class:"teams", "aria-label":"Итоги голосования"},
+    h("div", {class:"teams-h"}, h("span", {}, win.length > 1 ? "Ничья" : "Победитель голосования")),
+    h("div", {class:"rank"}, win.join(" и ")),
+    rows.map(r => h("div", {class:"vrow"}, h("span", {}, r[2] + " " + r[0]), h("i", {style:"width:" + Math.round(100*r[1]/top) + "%"}), h("output", {}, String(r[1])))));
+}
+
+function votedScreen(){
+  const any = Math.max(...S.votes) > 0;
+  const again = h("button", {type:"button", class:"ghost", on:{click:()=>{const names = S.names; S = fresh(); if (Array.isArray(names)) S.names = names; render(); scrollTo(0,0)}}}, "Сыграть ещё раз");
+  return h("section", {class:"screen"},
+    h("div", {class:"meta"}, h("span", {}, "Финал")),
+    h("h1", {}, any ? "Мем года выбран" : "С наступающим!"),
+    h("p", {class:"lede"}, any ? "Народ проголосовал. Оспорить результат можно в следующем декабре. С наступающим!" : "Голосование пропустили, так что мем года у каждого свой."),
+    voteResult(), h("div", {class:"row"}, again));
+}
+
+function endScreen(){
+  const right = S.results.filter(Boolean).length;
+  const toVote = h("button", {type:"button", class:"next", on:{click:()=>{S.phase = "vote"; render(); scrollTo(0,0)}}}, "К голосованию за мем года");
+  if (S.mode === "host") {
+    const top = Math.max(...S.teams);
+    const winners = S.teams.map((p,t)=>p===top?tname(t):null).filter(Boolean);
+    return h("section", {class:"screen"},
+      h("div", {class:"meta"}, h("span", {}, "Игра окончена")),
+      h("h1", {}, top === 0 ? "Победила дружба" : winners.length > 1 ? "Ничья: " + winners.join(" и ") : "Победили " + winners[0]),
+      h("p", {class:"lede"}, "Проигравшие объявляются воздуханами до боя курантов. Осталось выбрать мем года."),
+      teamsPanel(true), h("div", {class:"row"}, toVote));
+  }
+  const rank = RANKS.find(r => right >= r[0]);
+  const note = h("p", {class:"note", role:"status"}, "");
+  const text = "Мемный экзамен 2026: " + right + " из " + Q.length + ", " + S.score + " очков. Звание — «" + rank[1] + "». Попробуй обогнать.";
+  const copy = h("button", {type:"button", class:"ghost", on:{click: async () => {
+    try { await navigator.clipboard.writeText(text); note.textContent = "Скопировано. Вставьте в чат и вызовите кого-нибудь на реванш."; }
+    catch { note.textContent = text; }
+  }}}, "Скопировать результат");
+  return h("section", {class:"screen"},
+    h("div", {class:"meta"}, h("span", {}, "Ваш результат"), h("span", {class:"pts"}, S.score + " очк.")),
+    h("div", {class:"big"}, String(right), h("small", {}, " из " + Q.length)),
+    h("div", {class:"rank"}, rank[1]),
+    h("p", {class:"lede"}, rank[2] + " Осталось выбрать мем года."),
+    h("div", {class:"row"}, toVote, copy), note);
+}
+
+document.getElementById("go-solo").addEventListener("click", () => start("solo"));
+document.getElementById("go-host").addEventListener("click", () => start("host"));
+addEventListener("keydown", e => {
+  if (e.target.closest && e.target.closest("input")) return;
+  if (e.target.closest && e.target.closest("button") && (e.key === "Enter" || e.key === " ")) return;
+  if (S.phase === "q" && !Q[S.i].croc) { const n = Number(e.key) - 1; if (n >= 0 && n < Q[S.i].o.length) pick(n); }
+  else if (S.phase === "a" && e.key === "Enter") next();
+});
+
+/* Снег и конфетти */
+const cv = document.getElementById("fx"), cx = cv.getContext("2d");
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let W = 0, H = 0, flakes = [], bits = [];
+function size(){ const d = Math.min(devicePixelRatio||1, 2); W = innerWidth; H = innerHeight; cv.width = W*d; cv.height = H*d; cx.setTransform(d,0,0,d,0,0); }
+function celebrate(){
+  if (calm) return;
+  const colors = ["#ff8a1f","#f2c94c","#4cc38a","#ef5a5f","#f4efe4"];
+  for (let n = 0; n < 140; n++) bits.push({x:W/2, y:H*0.35, vx:(Math.random()-0.5)*14, vy:-Math.random()*12-3, s:4+Math.random()*6, c:colors[n%5], a:Math.random()*6, life:180});
+}
+function frame(){
+  cx.clearRect(0,0,W,H);
+  cx.fillStyle = "rgba(244,239,228,.55)";
+  for (const f of flakes) {
+    f.y += f.v; f.x += Math.sin(f.y/40 + f.p)*0.4;
+    if (f.y > H + 4) { f.y = -4; f.x = Math.random()*W; }
+    cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.3); cx.fill();
+  }
+  bits = bits.filter(b => b.life-- > 0 && b.y < H + 20);
+  for (const b of bits) {
+    b.vy += 0.3; b.x += b.vx; b.y += b.vy; b.vx *= 0.99; b.a += 0.2;
+    cx.save(); cx.translate(b.x, b.y); cx.rotate(b.a); cx.fillStyle = b.c; cx.globalAlpha = Math.min(1, b.life/40);
+    cx.fillRect(-b.s/2, -b.s/4, b.s, b.s/2); cx.restore();
+  }
+  requestAnimationFrame(frame);
+}
+size(); addEventListener("resize", size);
+if (!calm) { flakes = Array.from({length:45}, () => ({x:Math.random()*W, y:Math.random()*H, r:1+Math.random()*2, v:0.3+Math.random()*0.8, p:Math.random()*6})); frame(); }
+
+/* Состояние переживает обновление страницы */
+function boot(saved){
+  if (saved && saved.phase && Array.isArray(saved.results) && Array.isArray(saved.teams)) { S = Object.assign(fresh(), saved); if (!Array.isArray(S.names)) S.names = []; if (!Array.isArray(S.votes) || S.votes.length !== VOTE.length) S.votes = VOTE.map(() => 0); }
+  render();
+}
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => S);
+if (hot && hot.ready) hot.ready(boot); else boot(hot && hot.data);
+</script>
+</body>
+</html>
